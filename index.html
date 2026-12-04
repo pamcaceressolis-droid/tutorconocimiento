@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tutor de Serigrafía | Tutor de conocimiento</title>
+<style>
+:root{--navy:#14283f;--blue:#0878b9;--cyan:#dff2fb;--ink:#1d2935;--muted:#647386;--paper:#f4f7fa;--white:#fff;--line:#dce4eb;--gold:#f4c96b;--shadow:0 12px 34px rgba(20,40,63,.10)}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper)}
+button,input{font:inherit}button{cursor:pointer}
+.icon{width:18px;height:18px;display:inline-block;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#login{min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(135deg,#eaf3f8,#f8fafc)}
+.login-card{width:min(460px,100%);background:white;border:1px solid var(--line);border-radius:22px;padding:36px;box-shadow:var(--shadow)}
+.brand-mark{width:76px;height:76px;border-radius:18px;background:#edf5fa;display:grid;place-items:center;margin-bottom:22px;color:var(--navy);overflow:hidden}
+.brand-mark img{width:100%;height:100%;object-fit:contain}.brand-fallback{font-weight:800;font-size:20px;letter-spacing:1px}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.13em;color:var(--blue);font-weight:800}
+h1{font-size:29px;line-height:1.15;margin:8px 0 10px;color:var(--navy)}.sub{color:var(--muted);line-height:1.55;font-size:14px}
+.notice{background:#fff8e8;border:1px solid #f2dfb3;border-left:4px solid var(--gold);padding:13px 14px;border-radius:10px;font-size:13px;line-height:1.5;margin:22px 0}
+.field-label{font-size:13px;font-weight:700;display:block;margin:18px 0 7px}
+input{width:100%;padding:13px 14px;border:1px solid #cbd6df;border-radius:10px;outline:none;background:#fff}
+input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #0878b91c}
+.primary{background:var(--blue);color:white;border:0;border-radius:10px;padding:12px 18px;font-weight:700}
+.primary:disabled{opacity:.45;cursor:not-allowed}.full{width:100%;margin-top:14px}
+#app{display:none;height:100vh;min-height:620px}
+.sidebar{width:286px;background:var(--navy);color:#eaf2f8;padding:24px 18px;display:flex;flex-direction:column;gap:20px;flex-shrink:0}
+.side-brand{display:flex;gap:12px;align-items:center;padding:0 7px 18px;border-bottom:1px solid #ffffff20}
+.side-logo{width:42px;height:42px;border-radius:10px;background:#fff;color:var(--navy);display:grid;place-items:center;overflow:hidden;font-weight:800}
+.side-logo img{width:100%;height:100%;object-fit:contain}.side-title{font-weight:750;font-size:14px}.side-small{font-size:11px;color:#b8c9d8;margin-top:3px}
+.side-actions{display:grid;gap:8px}.side-actions button{border:1px solid #ffffff35;background:#ffffff0d;color:#fff;text-align:left;border-radius:9px;padding:11px 12px}
+.side-actions button:hover{background:#ffffff1c}.topics-card{background:#ffffff0d;border:1px solid #ffffff20;border-radius:13px;padding:15px}
+.topics-card h3{font-size:12px;margin:0 0 12px;color:#fff}.topic-side{font-size:12px;color:#d4e0e9;padding:7px 0;border-bottom:1px solid #ffffff16}.topic-side:last-child{border:0}
+.side-foot{margin-top:auto;font-size:11px;color:#a9bdcc;line-height:1.5}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.topbar{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px}
+.topbar strong{color:var(--navy)}.top-meta{font-size:12px;color:var(--muted);margin-top:3px}
+.menu-btn{display:none;background:transparent;border:0;color:var(--navy)}
+.chat-area{flex:1;overflow:auto;padding:28px 20px 16px}
+.chat-inner{max-width:850px;margin:0 auto}
+.welcome{margin:8px auto 24px;max-width:650px;text-align:center}.welcome h2{font-size:22px;color:var(--navy);margin:0 0 6px}.welcome p{font-size:13px;color:var(--muted);margin:0}
+.message{display:flex;gap:10px;margin:17px 0;align-items:flex-start}.message.user{justify-content:flex-end}
+.avatar{width:32px;height:32px;flex:0 0 32px;border-radius:10px;background:#dcecf5;color:var(--navy);font-size:11px;font-weight:800;display:grid;place-items:center}
+.bubble{max-width:min(690px,86%);padding:14px 16px;border-radius:4px 16px 16px 16px;background:#fff;border:1px solid var(--line);box-shadow:0 3px 12px #14283f08;font-size:14px;line-height:1.6}
+.user .bubble{background:var(--navy);color:white;border:0;border-radius:16px 4px 16px 16px}
+.bubble p{margin:0 0 9px}.bubble p:last-child{margin-bottom:0}.bubble ul{padding-left:20px;margin:7px 0}
+.source{font-size:11px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px;margin-top:11px}
+.action-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.chip,.small-btn{border:1px solid #cbdce7;background:#f7fbfd;color:#24506b;border-radius:99px;padding:7px 11px;font-size:12px;font-weight:650}
+.chip:hover,.small-btn:hover{background:#e6f4fb;border-color:#91c7e2}
+.user .bubble .chip{background:#fff;color:var(--navy)}
+.typing{display:flex;gap:4px;padding:7px}.typing span{width:6px;height:6px;background:#8ba4b6;border-radius:50%;animation:pulse 1s infinite alternate}.typing span:nth-child(2){animation-delay:.2s}.typing span:nth-child(3){animation-delay:.4s}
+@keyframes pulse{to{opacity:.25;transform:translateY(-3px)}}
+.bottom-panel{background:#fff;border-top:1px solid var(--line);padding:13px 20px 17px}
+.bottom-inner{max-width:850px;margin:0 auto}
+.chip-row{display:flex;gap:7px;overflow-x:auto;padding:2px 0 12px;white-space:nowrap}
+.tools-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid #edf1f4;padding:10px 0}
+.tools-label{font-size:11px;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin-right:3px}
+.tool-btn{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 10px;font-size:12px;color:#34495b}
+.composer{display:flex;gap:9px;margin-top:7px}.composer input{flex:1}.send{width:46px;border:0;border-radius:10px;background:var(--blue);color:#fff}
+.card-content{background:#f5f9fc;border:1px solid #d8e7f0;border-radius:12px;padding:14px;margin-top:8px}
+.key-item{padding:10px 0;border-bottom:1px solid #dce7ee}.key-item:last-child{border:0}.key-item strong{display:block;color:var(--navy);margin-bottom:3px}
+.infographic{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:10px}
+.info-tile{background:#fff;border:1px solid #d8e7f0;border-radius:11px;padding:12px;text-align:center}.info-tile svg{width:25px;height:25px;color:var(--blue);margin-bottom:7px}.info-tile strong{display:block;font-size:12px;color:var(--navy)}.info-tile span{font-size:11px;color:var(--muted)}
+.print-btn{margin-top:12px;border:1px solid #b9d2e1;background:#fff;border-radius:8px;padding:7px 11px;font-size:12px;color:#24506b}
+.verificar{color:#8a5700;background:#fff4d8;border:1px solid #f0d89e;border-radius:6px;padding:2px 5px;font-size:11px;font-weight:750}
+@media(max-width:760px){#app{min-height:100vh}.sidebar{position:fixed;z-index:10;top:0;bottom:0;left:-300px;transition:left .2s;box-shadow:var(--shadow)}.sidebar.open{left:0}.menu-btn{display:block}.topbar{padding:0 15px}.chat-area{padding:18px 12px}.bottom-panel{padding:10px 12px 13px}.infographic{grid-template-columns:1fr}.bubble{max-width:90%}}
+@media print{body{background:#fff}#login,.sidebar,.topbar,.bottom-panel,.welcome{display:none!important}#app{display:block;height:auto}.main{display:block}.chat-area{overflow:visible;padding:0}.chat-inner{max-width:none}.message{break-inside:avoid}.bubble{box-shadow:none}.user .bubble{background:#eee;color:#111}.avatar{display:none}.print-btn{display:none}}
+</style>
+</head>
+<body>
+<section id="login">
+ <div class="login-card">
+  <div class="brand-mark"><img src="logo.png" alt="Logo" onerror="this.style.display='none';this.parentElement.innerHTML='<span class=&quot;brand-fallback&quot;>UM</span>'"></div>
+  <div class="eyebrow">Diseña tu agente tutor académico</div>
+  <h1>Tutor de Serigrafía</h1>
+  <div class="sub">Tutor de conocimiento · Asignatura: Serigrafía<br>Programa: Diseño e Innovación</div>
+  <div class="notice"><strong>Aviso de uso.</strong> Este tutor acompaña el aprendizaje en el laboratorio de serigrafía. Utiliza sus orientaciones respetando las reglas, los límites y las medidas de seguridad del taller. Para indicaciones definitivas, consulta el material autorizado y a tu docente.</div>
+  <label class="field-label" for="studentName">Escribe tu nombre</label>
+  <input id="studentName" autocomplete="off" maxlength="60" placeholder="Tu nombre">
+  <button id="enterBtn" class="primary full" disabled>Ingresar</button>
+  <p class="sub" style="font-size:11px;margin-top:14px">Tu nombre se utiliza únicamente mientras esta página está abierta. No se guarda ni se envía.</p>
+ </div>
+</section>
+<section id="app">
+ <aside class="sidebar" id="sidebar">
+  <div class="side-brand"><div class="side-logo"><img src="logo.png" alt="Logo" onerror="this.style.display='none';this.parentElement.textContent='UM'"></div><div><div class="side-title">Tutor de Serigrafía</div><div class="side-small">Conocimiento · Diseño e Innovación</div></div></div>
+  <div class="side-actions"><button id="newChat">＋ Nueva conversación</button><button id="finish">✓ Finalizar</button></div>
+  <div class="topics-card"><h3>¿Qué puedes preguntarme?</h3><div class="topic-side">Fotolito: función y uso</div><div class="topic-side">Mallas: características y cuidado</div><div class="topic-side">Emulsión: fotosensibilidad y luz</div><div class="topic-side">Exposición del marco emulsionado</div><div class="topic-side">Cuidado de materiales</div></div>
+  <div class="side-foot">Respuestas basadas en la Ficha 02 y el material autorizado.<br><span class="verificar">[VERIFICAR]</span> Material bibliográfico no adjuntado.</div>
+ </aside>
+ <main class="main">
+  <header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="menu-btn" id="menuBtn" aria-label="Abrir menú"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div><strong id="hello">Hola</strong><div class="top-meta">Serigrafía · Nivel inicial</div></div></div><div class="top-meta">Tutor académico</div></header>
+  <div class="chat-area" id="chatArea"><div class="chat-inner" id="chat">
+   <div class="welcome"><h2>Aprende paso a paso</h2><p>Consulta conceptos, revisa ejemplos y comprueba lo que has aprendido.</p></div>
+  </div></div>
+  <div class="bottom-panel"><div class="bottom-inner">
+   <div class="chip-row" id="chips">
+    <button class="chip" data-topic="Fotolito">Fotolito</button><button class="chip" data-topic="Mallas">Mallas</button><button class="chip" data-topic="Emulsión">Emulsión</button><button class="chip" data-topic="¿Para qué necesito el fotolito?">¿Para qué necesito el fotolito?</button><button class="chip" data-topic="¿Por qué no puede darle luz a la emulsión?">Luz y emulsión</button><button class="chip" data-topic="¿Cuánto tiempo debe recibir luz el marco emulsionado?">Tiempo de exposición</button>
+   </div>
+   <div class="tools-row"><span class="tools-label">Herramientas</span><button class="tool-btn" id="summaryBtn">▤ Resumen</button><button class="tool-btn" id="infoBtn">▦ Infografía</button><button class="tool-btn" id="pdfBtn">↓ Guardar PDF</button></div>
+   <div class="composer"><input id="messageInput" placeholder="Escribe tu pregunta sobre serigrafía…" autocomplete="off"><button class="send" id="sendBtn" aria-label="Enviar"><svg class="icon" viewBox="0 0 24 24"><path d="m4 4 16 8-16 8 3-8-3-8Z"/><path d="M7 12h13"/></svg></button></div>
+  </div></div>
+ </main>
+</section>
+<script>
+const $=s=>document.querySelector(s);
+let student='', reviewed=[];
+const knowledge={
+ 'fotolito':{title:'Fotolito',definition:'En la ficha se describe como la impresión del diseño elaborado en color negro y sobre papel transparente.',example:'La ficha indica que traer el fotolito es importante para poder lograr un diseño adecuado.',source:'Ficha 02, sección B, página 3: concepto Fotolito y consulta «¿Para qué necesito el fotolito?». [VERIFICAR: contrastar la definición y el tipo de soporte con la bibliografía y la presentación autorizadas].'},
+ 'mallas':{title:'Mallas',definition:'La ficha las describe como una tela plástica de distintas aberturas que permite realizar el traspaso de tintes.',example:'Deben tratarse con cuidado para evitar quemarlas o romperlas.',source:'Ficha 02, sección B, página 3: concepto Mallas. [VERIFICAR: completar tipos, medidas y selección de malla con el material autorizado].'},
+ 'emulsión':{title:'Emulsión',definition:'La ficha la describe como un líquido fotosensible que permite transferir el diseño mediante luz.',example:'La emulsión debe protegerse de la luz directa, porque según la ficha puede endurecerse y dejar de ser útil.',source:'Ficha 02, sección B, página 3: concepto Emulsión y consulta sobre exposición a la luz. [VERIFICAR: confirmar preparación, aplicación y tiempos en el material autorizado].'},
+ 'luz':{title:'Luz y emulsión',definition:'La respuesta registrada en la ficha indica que la luz directa no debe llegar a la emulsión porque esta se endurece y deja de ser útil.',example:'La ficha propone evitar la luz directa durante el manejo de la emulsión.',source:'Ficha 02, sección B, página 3. [VERIFICAR: precisar condiciones de iluminación permitidas según el material del curso].'},
+ 'tiempo':{title:'Tiempo de exposición',definition:'La ficha señala que el tiempo de exposición depende del diseño y de la cantidad de emulsión colocada en el marco; también menciona un proceso de prueba y error.',example:'No se establece un tiempo universal en la ficha: debe determinarse atendiendo a las condiciones del marco y al procedimiento autorizado.',source:'Ficha 02, sección B, página 3, consulta sobre el tiempo de luz del marco emulsionado. [VERIFICAR: incorporar tabla o procedimiento de exposición del material autorizado].'},
+ 'marco':{title:'Cuidado y reutilización del marco',definition:'La ficha indica que el marco puede volver a utilizarse si el dibujo o diseño permanece intacto. Para retirarlo, menciona utilizar el químico necesario y frotar adecuadamente para no dañarlo.',example:'Antes de intentar borrar el diseño, considera si el marco puede conservarse y consulta el procedimiento de limpieza autorizado.',source:'Ficha 02, sección B, página 4, preguntas de comprobación. [VERIFICAR: identificar el químico y las medidas de seguridad en el material autorizado].'}
+};
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function scrollBottom(){$('#chatArea').scrollTop=$('#chatArea').scrollHeight;}
+function addMessage(role,html,actions=true){
+ const row=document.createElement('div');row.className='message '+(role==='user'?'user':'bot');
+ if(role!=='user'){const av=document.createElement('div');av.className='avatar';av.textContent='TS';row.appendChild(av);}
+ const b=document.createElement('div');b.className='bubble';b.innerHTML=html;
+ if(role==='bot'&&actions){const a=document.createElement('div');a.className='action-row';a.innerHTML='<button class="small-btn" data-action="example">Dame un ejemplo</button><button class="small-btn" data-action="quiz">Compruébame</button><button class="small-btn" data-action="short">Resúmelo</button>';b.appendChild(a);}
+ row.appendChild(b);$('#chat').appendChild(row);scrollBottom();return b;
+}
+function userSay(t){addMessage('user',esc(t),false);}
+function botSay(html,actions=true){const row=document.createElement('div');row.className='message bot';const av=document.createElement('div');av.className='avatar';av.textContent='TS';const b=document.createElement('div');b.className='bubble';const typing=document.createElement('div');typing.className='typing';typing.innerHTML='<span></span><span></span><span></span>';b.appendChild(typing);row.append(av,b);$('#chat').appendChild(row);scrollBottom();setTimeout(()=>{b.innerHTML=html;if(actions){const a=document.createElement('div');a.className='action-row';a.innerHTML='<button class="small-btn" data-action="example">Dame un ejemplo</button><button class="small-btn" data-action="quiz">Compruébame</button><button class="small-btn" data-action="short">Resúmelo</button>';b.appendChild(a);}scrollBottom();},320);}
+function findKnowledge(q){q=q.toLowerCase();if(q.includes('fotolito')||q.includes('transparente'))return knowledge.fotolito;if(q.includes('malla'))return knowledge.mallas;if(q.includes('emuls'))return knowledge.emulsión;if(q.includes('luz'))return knowledge.luz;if(q.includes('tiempo')||q.includes('expos'))return knowledge.tiempo;if(q.includes('marco')||q.includes('reutil'))return knowledge.marco;return null;}
+function answerTopic(q){const k=findKnowledge(q);if(!k){botSay('No encuentro una respuesta suficientemente cercana en los conceptos y consultas registrados en mis fichas. Puedes elegir uno de los temas disponibles: Fotolito, Mallas, Emulsión, luz y emulsión, tiempo de exposición o cuidado del marco. Si tu duda requiere un procedimiento específico, consulta a tu docente y el material autorizado.');return;}reviewed.push(k.title);botSay(`<strong>${esc(k.title)}</strong><p>${esc(k.definition)}</p><p><strong>Ejemplo de la carrera:</strong> ${esc(k.example)}</p><div class="source">${esc(k.source)}</div>`);}
+function welcome(){botSay(`¡Hola, ${esc(student)}! Soy el Tutor de Serigrafía. Puedo ayudarte a comprender conceptos y consultar los temas registrados para esta unidad. Recuerda seguir las reglas del laboratorio y las indicaciones de tu docente. ¿Por dónde quieres empezar? Puedes seleccionar un tema de la lista o escribir tu pregunta.`);}
+function send(q){q=q.trim();if(!q)return;userSay(q);$('#messageInput').value='';answerTopic(q);}
+$('#enterBtn').addEventListener('click',()=>{student=$('#studentName').value.trim();if(!student)return;$('#login').style.display='none';$('#app').style.display='flex';$('#hello').textContent='Hola, '+student;welcome();});
+$('#studentName').addEventListener('input',()=>$('#enterBtn').disabled=!$('#studentName').value.trim());
+$('#sendBtn').addEventListener('click',()=>send($('#messageInput').value));
+$('#messageInput').addEventListener('keydown',e=>{if(e.key==='Enter')send($('#messageInput').value);});
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-topic]');if(b)send(b.dataset.topic);});
+$('#chat').addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b)return;const action=b.dataset.action;
+ if(action==='example'){botSay('¿En qué contexto quieres el ejemplo? Elige una temática:',false);const last=$('#chat').lastElementChild.querySelector('.bubble');last.innerHTML+='<div class="action-row"><button class="chip" data-context="vida académica">Vida académica</button><button class="chip" data-context="vida cotidiana">Vida cotidiana</button><button class="chip" data-context="trabajo">Trabajo</button></div>'; }
+ if(action==='quiz'){botSay('<strong>Pregunta de comprobación</strong><p>¿Por qué no debe recibir luz directa la emulsión?</p><div class="action-row"><button class="chip" data-answer="a">Porque puede endurecerse y dejar de ser útil</button><button class="chip" data-answer="b">Porque cambia el color de la malla</button></div><div class="source">Ficha 02, sección B, página 3. La ficha registra la respuesta correcta, pero no ofrece distractores; la segunda opción es un distractor de práctica. [VERIFICAR].</div>',false);}
+ if(action==='short'){botSay('<strong>Resumen breve</strong><p>Fotolito: diseño impreso en negro sobre papel transparente. Mallas: tela plástica con distintas aberturas para el traspaso de tintes. Emulsión: líquido fotosensible que debe protegerse de la luz directa.</p><div class="source">Fuente: Ficha 02, sección B, página 3. [VERIFICAR: ampliar con material autorizado].</div>',false);}
+});
+$('#chat').addEventListener('click',e=>{const c=e.target.closest('[data-context]');if(c){const ctx=c.dataset.context;userSay('Quiero un ejemplo de '+ctx);const k=reviewed.length?findKnowledge(reviewed[reviewed.length-1]):knowledge.fotolito;botSay(`<strong>Ejemplo en ${esc(ctx)}</strong><p>${esc(k.example)}</p><p>Es un ejemplo pertinente porque aplica el concepto de ${esc(k.title)} a una situación relacionada con el trabajo de serigrafía descrito en la ficha.</p><div class="source">${esc(k.source)}</div>`,false);}
+ const a=e.target.closest('[data-answer]');if(a){const good=a.dataset.answer==='a';userSay(a.textContent);botSay(good?'<strong>Correcto.</strong><p>La ficha indica que la emulsión puede endurecerse al recibir luz directa y dejar de ser útil.</p>':'<strong>Inténtalo de nuevo.</strong><p>Recuerda qué efecto produce la luz directa sobre la emulsión. Revisa el concepto y vuelve a elegir.</p><div class="action-row"><button class="chip" data-retry="1">Volver a intentar</button></div>',false);}
+ const retry=e.target.closest('[data-retry]');if(retry){botSay('<strong>Pregunta de comprobación</strong><p>¿Por qué no debe recibir luz directa la emulsión?</p><div class="action-row"><button class="chip" data-answer="a">Porque puede endurecerse y dejar de ser útil</button><button class="chip" data-answer="b">Porque cambia el color de la malla</button></div>',false);}
+});
+const keyIdeas=[
+ ['Función de los materiales','Reconocer para qué sirven los materiales utilizados en serigrafía. [VERIFICAR: desarrollar con bibliografía].'],
+ ['Reacción de los materiales','Comprender cómo reaccionan los materiales, en particular la emulsión ante la luz.'],
+ ['Protección','Identificar la protección que debe utilizarse durante el trabajo. [VERIFICAR: especificar equipo y protocolo autorizado].']
+];
+$('#summaryBtn').addEventListener('click',()=>{botSay('<strong>Resumen de ideas clave</strong><div class="card-content">'+keyIdeas.map((x,i)=>`<div class="key-item"><strong>${i+1}. ${esc(x[0])}</strong>${esc(x[1])}</div>`).join('')+'<p class="source">Ficha 02, sección B, página 4. La ficha contiene tres ideas registradas y deja una cuarta posición vacía; no se inventan las restantes. [VERIFICAR].</p><button class="print-btn" onclick="window.print()">Imprimir resumen</button></div>',false);});
+$('#infoBtn').addEventListener('click',()=>{botSay('<strong>Infografía · Materiales básicos de serigrafía</strong><div class="card-content"><div class="infographic"><div class="info-tile"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M7 7h10M7 11h7M7 15h10"/></svg><strong>Fotolito</strong><span>Diseño negro en soporte transparente</span></div><div class="info-tile"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3z"/><path d="M3 9h18M3 13h18M7 5v14M12 5v14M17 5v14"/></svg><strong>Mallas</strong><span>Distintas aberturas para transferir tintes</span></div><div class="info-tile"><svg viewBox="0 0 24 24"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11Z"/><path d="M9 15c.4 1.2 1.3 1.8 2.7 2"/></svg><strong>Emulsión</strong><span>Líquido fotosensible; proteger de luz directa</span></div></div><p class="source">Contenido transcrito de la Ficha 02, sección B, página 3. [VERIFICAR] con el material autorizado.</p><button class="print-btn" onclick="window.print()">Imprimir infografía</button></div>',false);});
+$('#pdfBtn').addEventListener('click',()=>window.print());
+$('#newChat').addEventListener('click',()=>{$('#chat').innerHTML='<div class="welcome"><h2>Aprende paso a paso</h2><p>Consulta conceptos, revisa ejemplos y comprueba lo que has aprendido.</p></div>';reviewed=[];welcome();$('#sidebar').classList.remove('open');});
+$('#finish').addEventListener('click',()=>{botSay(`<strong>Sesión finalizada, ${esc(student)}.</strong><p>Hoy revisaste: ${reviewed.length?[...new Set(reviewed)].map(esc).join(', '):'no se registraron temas consultados'}.</p><p>Continúa practicando y consulta a tu docente cuando necesites confirmar un procedimiento del laboratorio.</p>`,false);});
+$('#menuBtn').addEventListener('click',()=>$('#sidebar').classList.toggle('open'));
+</script>
+</body>
+</html>
